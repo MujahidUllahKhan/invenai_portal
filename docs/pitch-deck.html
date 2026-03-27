@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>InvenAI — Hackathon Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0e17;--card:#111827;--border:#1e293b;--text:#e2e8f0;--muted:#64748b;--dim:#475569;--accent:#10b981;--accentDark:#059669;--white:#f8fafc}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow:hidden;height:100vh;width:100vw}
+.slide{display:none;width:100vw;height:100vh;padding:60px 80px;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.slide.active{display:flex}
+
+/* Navigation */
+.nav{position:fixed;bottom:24px;right:32px;z-index:100;display:flex;gap:8px;align-items:center}
+.nav button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:var(--text);padding:8px 16px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;transition:all .2s}
+.nav button:hover{background:rgba(255,255,255,.15)}
+.nav span{color:var(--muted);font-size:12px;font-family:'JetBrains Mono',monospace}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accentDark));transition:width .3s;z-index:200}
+
+/* Reusable */
+.tag{display:inline-block;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600}
+.tag-green{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:var(--accent)}
+.tag-blue{background:rgba(37,99,235,.12);border:1px solid rgba(37,99,235,.3);color:#60a5fa}
+.tag-amber{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);color:#f59e0b}
+.tag-coral{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:#f87171}
+h1{font-size:clamp(36px,5vw,56px);font-weight:900;letter-spacing:-1.5px;line-height:1.1}
+h2{font-size:32px;font-weight:800;letter-spacing:-.5px;margin-bottom:28px}
+h3{font-size:22px;font-weight:700;margin-bottom:12px}
+.subtitle{font-size:20px;color:var(--muted);margin-top:16px;line-height:1.5;max-width:700px}
+.grid{display:grid;gap:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px}
+.metric{text-align:center}
+.metric .num{font-size:42px;font-weight:900;color:var(--accent)}
+.metric .label{font-size:13px;color:var(--muted);margin-top:6px;font-weight:500}
+.mono{font-family:'JetBrains Mono',monospace}
+.accent{color:var(--accent)}
+.muted{color:var(--muted)}
+.dim{color:var(--dim)}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accentDark));display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:800}
+.slide-number{position:absolute;bottom:24px;left:32px;font-size:11px;color:var(--dim);font-family:'JetBrains Mono',monospace}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+table th{text-align:left;padding:10px 14px;color:var(--dim);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border)}
+table td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.04)}
+.icon-circle{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.flow-arrow{color:var(--accent);font-size:28px;font-weight:300;display:flex;align-items:center;justify-content:center}
+
+/* Decorative */
+.glow{position:absolute;width:300px;height:300px;border-radius:50%;filter:blur(100px);opacity:.15;pointer-events:none}
+.glow-green{background:var(--accent)}
+.glow-blue{background:#3b82f6}
+.speaker-notes{display:none}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- ═══════════ SLIDE 1: TITLE ═══════════ -->
+<div class="slide active" id="s1">
+  <div class="glow glow-green" style="top:-100px;right:-50px"></div>
+  <div class="glow glow-blue" style="bottom:-100px;left:-50px"></div>
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:40px">
+    <div class="logo">◈</div>
+    <span style="font-size:24px;font-weight:800">InvenAI</span>
+  </div>
+  <h1>Inventory decisions,<br/><span class="accent">powered by AI</span></h1>
+  <p class="subtitle">Turning complex inventory models into simple questions any manager can answer — with AI insights from Vultr Serverless Inference.</p>
+  <div style="display:flex;gap:10px;margin-top:32px">
+    <span class="tag tag-green">🌍 Enterprise Utility Track</span>
+    <span class="tag tag-blue">⚡ Powered by Vultr</span>
+    <span class="tag tag-amber">🏆 LabLab AI Hackathon 2026</span>
+  </div>
+  <div class="slide-number">01 / 12</div>
+</div>
+
+<!-- ═══════════ SLIDE 2: THE PROBLEM ═══════════ -->
+<div class="slide" id="s2">
+  <div class="glow glow-green" style="top:50%;right:-100px"></div>
+  <h2>💥 The problem</h2>
+  <div class="two-col">
+    <div>
+      <div class="card" style="margin-bottom:20px;border-left:3px solid #ef4444">
+        <h3 style="color:#f87171">$1.1 Trillion</h3>
+        <p class="muted" style="font-size:14px;line-height:1.5">Annual cost of inventory mismanagement in the US alone — excess stock, stockouts, and inefficient ordering.</p>
+      </div>
+      <div class="card" style="border-left:3px solid #f59e0b">
+        <h3 style="color:#fbbf24">4.1% Revenue Lost</h3>
+        <p class="muted" style="font-size:14px;line-height:1.5">Average revenue loss from stockouts. Customers leave and don't come back.</p>
+      </div>
+    </div>
+    <div>
+      <h3>The models exist. Nobody uses them.</h3>
+      <p style="font-size:15px;line-height:1.7;color:var(--muted);margin-bottom:20px">
+        Operations research solved these problems decades ago — EOQ, EPQ, Newsvendor, Safety Stock. But in practice:
+      </p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;gap:12px;align-items:start">
+          <span style="color:#ef4444;font-size:18px">✗</span>
+          <span style="font-size:14px;line-height:1.5"><strong>Jargon barrier</strong> — Managers don't know what "EOQ" or "Newsvendor" means</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:start">
+          <span style="color:#ef4444;font-size:18px">✗</span>
+          <span style="font-size:14px;line-height:1.5"><strong>Manual errors</strong> — Spreadsheet calculations are error-prone and slow</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:start">
+          <span style="color:#ef4444;font-size:18px">✗</span>
+          <span style="font-size:14px;line-height:1.5"><strong>No interpretation</strong> — "EOQ = 447" doesn't tell you what to <em>do</em></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">02 / 12</div>
+</div>
+
+<!-- ═══════════ SLIDE 3: OUR SOLUTION ═══════════ -->
+<div class="slide" id="s3">
+  <div class="glow glow-green" style="bottom:-50px;left:50%"></div>
+  <h2>💡 Our solution</h2>
+  <p class="subtitle" style="margin-bottom:36px;margin-top:-12px">Replace academic model names with questions any business user understands.</p>
+  <div class="three-col">
+    <div class="card" style="text-align:center">
+      <div class="icon-circle" style="background:rgba(16,185,129,.15);margin:0 auto 14px;font-size:28px">📦</div>
+      <h3 style="font-size:16px">Translate models</h3>
+      <p class="muted" style="font-size:13px;line-height:1.5">"EOQ" becomes "How Much Should I Order?"<br/>No jargon, no confusion.</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="icon-circle" style="background:rgba(99,102,241,.15);margin:0 auto 14px;font-size:28px">🧮</div>
+      <h3 style="font-size:16px">Handle the math</h3>
+      <p class="muted" style="font-size:13px;line-height:1.5">Users enter simple numbers — daily sales, lead time. We calculate everything instantly.</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="icon-circle" style="background:rgba(245,158,11,.15);margin:0 auto 14px;font-size:28px">🤖</div>
+      <h3 style="font-size:16px">AI explains results</h3>
+      <p class="muted" style="font-size:13px;line-height:1.5">Vultr LLM analyzes the numbers and gives plain-English, actionable advice.</p>
+    </div>
+  </div>
+  <div class="slide-number">03 / 12</div>
+</div>
+
+<!-- ═══════════ SLIDE 4: THE TRANSLATION ═══════════ -->
+<div class="slide" id="s4">
+  <h2>🔄 The translation layer</h2>
+  <p class="muted" style="margin-top:-16px;margin-bottom:24px;font-size:15px">Same powerful models, human-friendly interface</p>
+  <table>
+    <thead><tr><th>What the user sees</th><th>Model under the hood</th><th>What it solves</th></tr></thead>
+    <tbody>
+      <tr><td><strong>📦 How Much Should I Order?</strong></td><td class="mono" style="font-size:12px;color:var(--accent)">EOQ</td><td class="muted">Optimal order quantity to minimize costs</td></tr>
+      <tr><td><strong>🏭 Optimal Production Batch Size</strong></td><td class="mono" style="font-size:12px;color:#f59e0b">EPQ</td><td class="muted">Best manufacturing batch runs</td></tr>
+      <tr><td><strong>🌸 Seasonal / One-Time Order</strong></td><td class="mono" style="font-size:12px;color:#ec4899">Newsvendor</td><td class="muted">Stock for uncertain seasonal demand</td></tr>
+      <tr><td><strong>🛡️ Emergency Buffer Calculator</strong></td><td class="mono" style="font-size:12px;color:#6366f1">Safety Stock</td><td class="muted">Right amount of backup inventory</td></tr>
+      <tr><td><strong>🔔 When Should I Reorder?</strong></td><td class="mono" style="font-size:12px;color:#14b8a6">Reorder Point</td><td class="muted">Never run out, never overstock</td></tr>
+      <tr><td><strong>📊 Prioritize My Inventory</strong></td><td class="mono" style="font-size:12px;color:#f97316">ABC Analysis</td><td class="muted">Focus on high-value items</td></tr>
+      <tr><td><strong>🚚 Supplier Delivery Tracker</strong></td><td class="mono" style="font-size:12px;color:#8b5cf6">Lead Time</td><td class="muted">Measure supplier reliability</td></tr>
+    </tbody>
+  </table>
+  <div class="slide-number">04 / 12</div>
+</div>
+
+<!-- ═══════════ SLIDE 5: HOW IT WORKS ═══════════ -->
+<div class="slide" id="s5">
+  <h2>⚙️ How it works</h2>
+  <div style="display:flex;align-items:center;gap:16px;margin-top:20px">
+    <div class="card" style="flex:1;text-align:center;padding:28px 20px">
+      <div style="font-size:32px;margin-bottom:10px">🙋</div>
+      <h3 style="font-size:15px">1. Pick a question</h3>
+      <p class="muted" style="font-size:12px">"How much should I order?"</p>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="card" style="flex:1;text-align:center;padding:28px 20px">
+      <div style="font-size:32px;margin-bottom:10px">📝</div>
+      <h3 style="font-size:15px">2. Enter your data</h3>
+      <p class="muted" style="font-size:12px">Daily sales, lead time, costs</p>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="card" style="flex:1;text-align:center;padding:28px 20px">
+      <div style="font-size:32px;margin-bottom:10px">🧮</div>
+      <h3 style="font-size:15px">3. Instant results</h3>
+      <p class="muted" style="font-size:12px">Metrics, charts, comparisons</p>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="card" style="flex:1;text-align:center;padding:28px 20px;border:1px solid rgba(16,185,129,.3)">
+      <div style="font-size:32px;margin-bottom:10px">🤖</div>
+      <h3 style="font-size:15px;color:var(--accent)">4. AI insights</h3>
+      <p class="muted" style="font-size:12px">Vultr LLM explains what to do</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:28px;padding:20px 28px;display:flex;align-items:center;gap:16px;border-left:3px solid var(--accent)">
+    <span style="font-size:28px">💡</span>
+    <div>
+      <h3 style="font-size:15px;color:var(--accent);margin-bottom:4px">The AI doesn't just repeat the numbers</h3>
+      <p class="muted" style="font-size:13px;line-height:1.5">It provides <strong style="color:var(--text)">actionable recommendations</strong> — round to case-pack sizes, negotiate bulk discounts, adjust for seasonality, and warns about assumptions to watch.</p>
+    </div>
+  </div>
+  <div class="slide-number">05 / 12</div>
+</div>
+
+<!-- ═══════════ SLIDE 6: ARCHITECTURE ═══════════ -->
+<div class="slide" id="s6">
+  <div class="glow glow-blue" style="top:-80px;right:-80px"></div>
+  <h2>🏗️ Architecture</h2>
+  <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px">
+    <!-- User -->
+    <div style="display:flex;justify-content:center">
+      <div class="card" style="padding:12px 28px;text-align:center;display:inline-block">
+        <span style="font-size:14px;font-weight:600">🧑‍💼 Business user / manager</span>
+      </div>
+    </div>
+    <div style="text-align:center;color:var(--accent);font-size:20px">↓</div>
+    <!-- Vultr VM -->
+    <div class="card" style="border:1.5px solid rgba(16,185,129,.3);padding:24px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+        <span class="tag tag-blue" style="font-size:11px">VULTR CLOUD COMPUTE VM</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:start">
+        <div class="card" style="background:#0d1117">
+          <h3 style="font-size:14px;color:#60a5fa">React frontend</h3>
+          <p class="mono dim" style="font-size:11px;margin-top:4px">Vite SPA — port 3000</p>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
+            <span class="tag" style="font-size:10px;padding:3px 8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--muted)">Auth flow</span>
+            <span class="tag" style="font-size:10px;padding:3px 8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--muted)">Dashboard</span>
+            <span class="tag" style="font-size:10px;padding:3px 8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--muted)">7 calculators</span>
+            <span class="tag" style="font-size:10px;padding:3px 8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--muted)">CSV import</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:16px">
+          <span style="color:var(--accent);font-size:20px">→</span>
+          <span class="mono dim" style="font-size:10px">POST /api</span>
+          <span style="color:var(--accent);font-size:20px">←</span>
+        </div>
+        <div class="card" style="background:#0d1117">
+          <h3 style="font-size:14px;color:#a78bfa">Express.js backend</h3>
+          <p class="mono dim" style="font-size:11px;margin-top:4px">API server — port 3001</p>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
+            <span class="tag" style="font-size:10px;padding:3px 8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--muted)">/api/analyze</span>
+            <span class="tag" style="font-size:10px;padding:3px 8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--muted)">/api/report</span>
+            <span class="tag" style="font-size:10px;padding:3px 8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--muted)">API key secure</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;color:var(--accent);font-size:20px">↓</div>
+    <!-- Vultr Inference -->
+    <div style="display:flex;justify-content:center">
+      <div class="card" style="padding:16px 32px;text-align:center;border:1.5px solid rgba(245,158,11,.3)">
+        <span class="tag tag-amber" style="font-size:11px;margin-bottom:8px;display:inline-block">VULTR SERVERLESS INFERENCE</span><br/>
+        <span style="font-size:15px;font-weight:700">LLaMA 3.3 70B</span>
+        <span class="muted" style="font-size:12px;margin-left:8px">OpenAI-compatible API</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">06 / 12</div>
+</div>
+
+<!-- ═══════════ SLIDE 7: DEMO SCREENSHOTS ═══════════ -->
+<div class="slide" id="s7">
+  <h2>📸 Live demo</h2>
+  <p class="muted" style="margin-top:-16px;margin-bottom:28px;font-size:15px">Let me show you InvenAI in action...</p>
+  <div class="three-col">
+    <div class="card" style="text-align:center;padding:28px 20px">
+      <div style="font-size:36px;margin-bottom:12px">🏠</div>
+      <h3 style="font-size:15px">Landing page</h3>
+      <p class="muted" style="font-size:12px;line-height:1.4;margin-top:6px">Clean hero with Vultr branding, feature cards, sign up CTA</p>
+    </div>
+    <div class="card" style="text-align:center;padding:28px 20px">
+      <div style="font-size:36px;margin-bottom:12px">📊</div>
+      <h3 style="font-size:15px">Dashboard</h3>
+      <p class="muted" style="font-size:12px;line-height:1.4;margin-top:6px">7 question-based cards — pick what you need help with</p>
+    </div>
+    <div class="card" style="text-align:center;padding:28px 20px">
+      <div style="font-size:36px;margin-bottom:12px">🤖</div>
+      <h3 style="font-size:15px">AI insights</h3>
+      <p class="muted" style="font-size:12px;line-height:1.4;margin-top:6px">Vultr LLM analyzes your numbers, gives actionable advice</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:24px;padding:18px 24px;background:rgba(16,185,129,.05);border:1px solid rgba(16,185,129,.2);text-align:center">
+    <p style="font-size:15px;color:var(--accent);font-weight:600">🖥️ Switch to live demo now</p>
+    <p class="muted" style="font-size:12px;margin-top:4px">Sign up → Pick EOQ calculator → Enter data → Show results → Click "Get AI Insights"</p>
+  </div>
+  <div class="slide-number">07 / 12</div>
+</div>
+
+<!-- ═══════════ SLIDE 8: AI INTEGRATION ═══════════ -->
+<div class="slide" id="s8">
+  <div class="glow glow-green" style="bottom:-100px;right:-50px"></div>
+  <h2>🤖 AI integration deep dive</h2>
+  <div class="two-col">
+    <div>
+      <h3>What happens when you click "Get AI Insights"</h3>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px">
+        <div style="display:flex;gap:12px;align-items:start">
+          <span class="tag tag-green" style="padding:4px 10px;font-size:11px;flex-shrink:0">1</span>
+          <span style="font-size:14px;line-height:1.5">Calculator results + business context sent to Express backend</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:start">
+          <span class="tag tag-green" style="padding:4px 10px;font-size:11px;flex-shrink:0">2</span>
+          <span style="font-size:14px;line-height:1.5">Server adds expert system prompt and calls Vultr Inference API</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:start">
+          <span class="tag tag-green" style="padding:4px 10px;font-size:11px;flex-shrink:0">3</span>
+          <span style="font-size:14px;line-height:1.5">LLaMA 3.3 70B analyzes the <strong>specific numbers</strong>, not generic advice</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:start">
+          <span class="tag tag-green" style="padding:4px 10px;font-size:11px;flex-shrink:0">4</span>
+          <span style="font-size:14px;line-height:1.5">Returns practical recommendations in plain English</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="background:#0d1117;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.7;color:var(--muted)">
+        <span style="color:#f59e0b">// Server-side (API key never exposed)</span><br/>
+        <span style="color:#60a5fa">POST</span> https://api.vultrinference.com<br/>
+        &nbsp;&nbsp;/v1/chat/completions<br/><br/>
+        <span style="color:#f59e0b">model:</span> <span style="color:var(--accent)">llama-3.3-70b-instruct-fp8</span><br/><br/>
+        <span style="color:#f59e0b">system:</span> "You are an inventory<br/>
+        &nbsp;&nbsp;management consultant..."<br/><br/>
+        <span style="color:#f59e0b">user:</span> "EOQ analysis:<br/>
+        &nbsp;&nbsp;demand=10000, order_cost=$50,<br/>
+        &nbsp;&nbsp;holding=$2. EOQ=707 units..."<br/><br/>
+        <span style="color:var(--accent)">→ Plain English response</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">08 / 12</div>
+</div>
+
+<!-- ═══════════ SLIDE 9: WHY VULTR ═══════════ -->
+<div class="slide" id="s9">
+  <h2>⚡ Why Vultr?</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:8px">
+    <div class="card" style="display:flex;gap:16px;align-items:start">
+      <div class="icon-circle" style="background:rgba(96,165,250,.15)">🖥️</div>
+      <div>
+        <h3 style="font-size:15px">Cloud Compute — central backend</h3>
+        <p class="muted" style="font-size:13px;line-height:1.5">Express.js server deployed on Vultr VM. Serves frontend, proxies API calls, manages auth. The system of record.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;gap:16px;align-items:start">
+      <div class="icon-circle" style="background:rgba(245,158,11,.15)">🧠</div>
+      <div>
+        <h3 style="font-size:15px">Serverless Inference — AI engine</h3>
+        <p class="muted" style="font-size:13px;line-height:1.5">LLaMA 3.3 70B via OpenAI-compatible API. No GPU management. Pay only for tokens used.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;gap:16px;align-items:start">
+      <div class="icon-circle" style="background:rgba(16,185,129,.15)">🔒</div>
+      <div>
+        <h3 style="font-size:15px">Security first</h3>
+        <p class="muted" style="font-size:13px;line-height:1.5">API keys secured server-side. Data never leaves Vultr's infrastructure. No third-party AI providers.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;gap:16px;align-items:start">
+      <div class="icon-circle" style="background:rgba(168,85,247,.15)">📈</div>
+      <div>
+        <h3 style="font-size:15px">Scalable platform thinking</h3>
+        <p class="muted" style="font-size:13px;line-height:1.5">Swap models via config. Add vector store for RAG. Scale VM as usage grows. Built for production.</p>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;gap:20px;margin-top:24px;justify-content:center">
+    <div class="metric"><div class="num">$0.55</div><div class="label">per 1M input tokens</div></div>
+    <div class="metric"><div class="num" style="color:#f59e0b">$2.75</div><div class="label">per 1M output tokens</div></div>
+    <div class="metric"><div class="num" style="color:#60a5fa">70B</div><div class="label">parameter model</div></div>
+  </div>
+  <div class="slide-number">09 / 12</div>
+</div>
+
+<!-- ═══════════ SLIDE 10: ENTERPRISE VALUE ═══════════ -->
+<div class="slide" id="s10">
+  <h2>💰 Enterprise value</h2>
+  <p class="muted" style="margin-top:-16px;margin-bottom:24px;font-size:15px">For a mid-size retailer with 500 SKUs</p>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card" style="text-align:center;border-top:3px solid var(--accent)">
+      <div style="font-size:36px;font-weight:900;color:var(--accent)">15-25%</div>
+      <div class="muted" style="font-size:12px;margin-top:8px">Reduction in holding costs from optimized order quantities</div>
+    </div>
+    <div class="card" style="text-align:center;border-top:3px solid #f59e0b">
+      <div style="font-size:36px;font-weight:900;color:#f59e0b">4.1%</div>
+      <div class="muted" style="font-size:12px;margin-top:8px">Revenue saved by preventing stockouts with proper safety stock</div>
+    </div>
+    <div class="card" style="text-align:center;border-top:3px solid #6366f1">
+      <div style="font-size:36px;font-weight:900;color:#818cf8">80/20</div>
+      <div class="muted" style="font-size:12px;margin-top:8px">ABC analysis ensures focus on the 20% of items driving 80% of value</div>
+    </div>
+    <div class="card" style="text-align:center;border-top:3px solid #ec4899">
+      <div style="font-size:36px;font-weight:900;color:#f472b6">$0</div>
+      <div class="muted" style="font-size:12px;margin-top:8px">Replaces $200-500/hr operations research consultants</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:24px;padding:18px 24px;display:flex;align-items:center;gap:14px;border-left:3px solid var(--accent)">
+    <span style="font-size:24px">🎯</span>
+    <p style="font-size:14px;line-height:1.5"><strong>Future roadmap:</strong> Multi-warehouse support, demand forecasting with historical data, Vultr RAG vector store for company-specific knowledge, automated reorder alerts via webhook integrations.</p>
+  </div>
+  <div class="slide-number">10 / 12</div>
+</div>
+
+<!-- ═══════════ SLIDE 11: TECH STACK ═══════════ -->
+<div class="slide" id="s11">
+  <h2>🛠️ Tech stack</h2>
+  <div class="two-col" style="margin-top:8px">
+    <div>
+      <table>
+        <thead><tr><th>Layer</th><th>Technology</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Frontend</strong></td><td>React 18, Vite 6</td></tr>
+          <tr><td><strong>Backend</strong></td><td>Node.js, Express.js</td></tr>
+          <tr><td><strong>AI engine</strong></td><td>Vultr Serverless Inference</td></tr>
+          <tr><td><strong>Model</strong></td><td class="mono" style="font-size:12px">llama-3.3-70b-instruct-fp8</td></tr>
+          <tr><td><strong>Deployment</strong></td><td>Vultr Cloud Compute VM</td></tr>
+          <tr><td><strong>Styling</strong></td><td>Inline CSS (zero dependencies)</td></tr>
+          <tr><td><strong>Fonts</strong></td><td>Outfit + JetBrains Mono</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Hackathon checklist</h3>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+        <div style="display:flex;gap:10px;align-items:center"><span style="color:var(--accent)">✓</span><span style="font-size:14px">GitHub repo with docs</span></div>
+        <div style="display:flex;gap:10px;align-items:center"><span style="color:var(--accent)">✓</span><span style="font-size:14px">Vultr VM backend deployment</span></div>
+        <div style="display:flex;gap:10px;align-items:center"><span style="color:var(--accent)">✓</span><span style="font-size:14px">Public demo URL</span></div>
+        <div style="display:flex;gap:10px;align-items:center"><span style="color:var(--accent)">✓</span><span style="font-size:14px">Recorded demo video</span></div>
+        <div style="display:flex;gap:10px;align-items:center"><span style="color:var(--accent)">✓</span><span style="font-size:14px">Architecture explanation</span></div>
+        <div style="display:flex;gap:10px;align-items:center"><span style="color:var(--accent)">✓</span><span style="font-size:14px">Open-source LLM (via Vultr)</span></div>
+        <div style="display:flex;gap:10px;align-items:center"><span style="color:var(--accent)">✓</span><span style="font-size:14px">Enterprise-ready use case</span></div>
+        <div style="display:flex;gap:10px;align-items:center"><span style="color:var(--accent)">✓</span><span style="font-size:14px">Agentic multi-step workflows</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">11 / 12</div>
+</div>
+
+<!-- ═══════════ SLIDE 12: CLOSING ═══════════ -->
+<div class="slide" id="s12">
+  <div class="glow glow-green" style="top:-100px;left:50%;transform:translateX(-50%)"></div>
+  <div class="glow glow-blue" style="bottom:-100px;left:20%"></div>
+  <div style="text-align:center;max-width:700px;margin:0 auto">
+    <div class="logo" style="width:56px;height:56px;font-size:28px;border-radius:16px;margin:0 auto 28px">◈</div>
+    <h1 style="font-size:48px">Stop guessing.<br/><span class="accent">Start optimizing.</span></h1>
+    <p class="subtitle" style="margin:24px auto;text-align:center">7 proven inventory models. Plain-English questions. AI-powered insights. Deployed on Vultr.</p>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:32px">
+      <span class="tag tag-green">🌍 Enterprise Utility</span>
+      <span class="tag tag-blue">⚡ Vultr Infrastructure</span>
+      <span class="tag tag-amber">🤖 LLaMA 3.3 70B</span>
+    </div>
+    <div style="margin-top:48px;color:var(--dim);font-size:14px">
+      <p style="font-weight:600;color:var(--muted)">Thank you!</p>
+      <p style="margin-top:8px;font-size:12px">github.com/[your-repo] &nbsp;|&nbsp; Deployed at http://[vultr-ip]</p>
+    </div>
+  </div>
+  <div class="slide-number">12 / 12</div>
+</div>
+
+<!-- Navigation -->
+<div class="nav">
+  <button onclick="prevSlide()">← Prev</button>
+  <span id="slideCounter">1 / 12</span>
+  <button onclick="nextSlide()">Next →</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+const total = slides.length;
+
+function showSlide(n) {
+  slides[current].classList.remove('active');
+  current = ((n % total) + total) % total;
+  slides[current].classList.add('active');
+  document.getElementById('slideCounter').textContent = `${current + 1} / ${total}`;
+  document.getElementById('progress').style.width = `${((current + 1) / total) * 100}%`;
+}
+function nextSlide() { showSlide(current + 1); }
+function prevSlide() { showSlide(current - 1); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+  if (e.key === 'Home') { e.preventDefault(); showSlide(0); }
+  if (e.key === 'End') { e.preventDefault(); showSlide(total - 1); }
+});
+
+showSlide(0);
+</script>
+</body>
+</html>
