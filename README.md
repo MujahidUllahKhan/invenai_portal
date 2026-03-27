@@ -82,7 +82,7 @@ Inventory management models are powerful but inaccessible:
 
 ```bash
 # 1. Clone
-git clone https://github.com/YOUR_USERNAME/invenai-portal.git
+git clone https://github.com/MujahidUllahKhan/invenai_portal
 cd invenai-portal
 
 # 2. Install all dependencies
@@ -122,7 +122,7 @@ curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
 apt-get install -y nodejs git
 
 # Clone your repo
-git clone https://github.com/YOUR_USERNAME/invenai-portal.git
+git clone https://github.com/MujahidUllahKhan/invenai_portal
 cd invenai-portal
 
 # Install dependencies
@@ -222,18 +222,7 @@ Each AI insight call uses ~500-1000 tokens → thousands of calls within credits
 - **Styling**: Inline CSS (zero dependencies)
 - **Fonts**: Outfit + JetBrains Mono
 
----
 
-## 📹 Demo Video Script
-
-1. **Landing page** → Show Vultr branding, explain the problem
-2. **Sign up** → Create account flow
-3. **Dashboard** → "What do you need help with?" cards
-4. **EOQ Calculator** → Enter sample data → Show results + chart
-5. **Click "Get AI Insights"** → Show Vultr LLM analyzing data
-6. **Try 2-3 more calculators** → Show breadth
-7. **Architecture slide** → Vultr VM + Vultr Inference diagram
-8. **Wrap up** → Enterprise value, scalability
 
 ---
 
